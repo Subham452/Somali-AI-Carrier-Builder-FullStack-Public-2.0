@@ -2,9 +2,14 @@ import React, { useState, useContext, useRef } from 'react';
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
 import myContext from '../context/data/myContext';
 import { toast } from 'react-toastify';
-import { FiEdit2, FiCamera, FiCalendar, FiMail, FiUser } from 'react-icons/fi'; // Install react-icons
+import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { 
+  FiEdit2, FiCamera, FiCalendar, FiMail, FiUser, 
+  FiHome, FiCpu, FiMessageSquare, FiArrowRight 
+} from 'react-icons/fi';
 
 const Profile = () => {
+  const navigate = useNavigate(); // Initialize navigate
   const [open, setOpen] = useState(false);
   const fileInputRef = useRef(null);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -48,6 +53,17 @@ const Profile = () => {
           
           {/* HEADER / BANNER */}
           <div className='relative w-full h-64 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500'>
+            
+            {/* TOP NAVIGATION BAR */}
+            <div className='absolute flex gap-3 top-6 left-8'>
+              <button 
+                onClick={() => navigate('/')}
+                className='flex items-center gap-2 px-4 py-2 text-sm font-bold text-white transition-all border bg-white/20 backdrop-blur-md border-white/30 rounded-xl hover:bg-white/40'
+              >
+                <FiHome /> Home
+              </button>
+            </div>
+
             <button 
               onClick={() => setOpen(true)}
               className='absolute bottom-6 right-8 px-6 py-2.5 bg-white/20 backdrop-blur-md border border-white/30 text-white rounded-xl font-semibold flex items-center gap-2 hover:bg-white/30 transition-all active:scale-95'
@@ -72,8 +88,43 @@ const Profile = () => {
               </div>
             </div>
 
+            {/* QUICK ACTIONS BUTTONS */}
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mt-[6rem] mb-10'>
+              <button 
+                onClick={() => navigate('/job')}
+                className='flex items-center justify-between p-6 bg-indigo-600 rounded-[2rem] transition-all hover:bg-indigo-700 hover:shadow-xl hover:shadow-indigo-200 group active:scale-95'
+              >
+                <div className='flex items-center gap-4'>
+                  <div className='p-3 text-white bg-white/10 rounded-2xl'>
+                    <FiMessageSquare size={24} />
+                  </div>
+                  <div className='text-left'>
+                    <p className='text-xs font-bold tracking-widest text-indigo-200 uppercase'>Intelligence</p>
+                    <p className='text-xl font-black text-white'>Ask to AI</p>
+                  </div>
+                </div>
+                <FiArrowRight className='text-white transition-all opacity-0 group-hover:opacity-100 group-hover:translate-x-2' size={24} />
+              </button>
+
+              <button 
+                onClick={() => navigate('/moc-interview-ai')}
+                className='flex items-center justify-between p-6 bg-slate-900 rounded-[2rem] transition-all hover:bg-black hover:shadow-xl hover:shadow-slate-200 group active:scale-95'
+              >
+                <div className='flex items-center gap-4'>
+                  <div className='p-3 text-white bg-white/10 rounded-2xl'>
+                    <FiCpu size={24} />
+                  </div>
+                  <div className='text-left'>
+                    <p className='text-xs font-bold tracking-widest uppercase text-slate-400'>Simulation</p>
+                    <p className='text-xl font-black text-white'>AI Mock Interview</p>
+                  </div>
+                </div>
+                <FiArrowRight className='text-white transition-all opacity-0 group-hover:opacity-100 group-hover:translate-x-2' size={24} />
+              </button>
+            </div>
+
             {/* INFO GRID */}
-            <div className='grid grid-cols-1 gap-12 mt-[6rem] lg:grid-cols-3'>
+            <div className='grid grid-cols-1 gap-12 lg:grid-cols-3'>
               
               {/* LEFT COLUMN: PRIMARY INFO */}
               <div className='space-y-8 text-black lg:col-span-2'>
@@ -128,27 +179,24 @@ const Profile = () => {
         </div>
       </div>
 
-      {/* MODAL - EDIT PROFILE */}
+      {/* MODAL - EDIT PROFILE (Stay the same) */}
       <Dialog open={open} onClose={setOpen} className="relative z-[1000]">
         <DialogBackdrop className="fixed inset-0 transition-opacity bg-slate-900/60 backdrop-blur-md" />
-        
         <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
           <div className="flex items-center justify-center min-h-full p-4">
             <DialogPanel className="relative w-full max-w-xl bg-white rounded-[3rem] p-10 shadow-2xl">
-              
               <div className='flex items-center justify-between mb-8'>
                 <DialogTitle className="text-3xl font-black text-slate-900">Edit Profile</DialogTitle>
                 <button onClick={() => setOpen(false)} className='text-2xl text-slate-400 hover:text-slate-600'>&times;</button>
               </div>
 
               <form onSubmit={handleOnSubmit} className='space-y-6'>
-                {/* PHOTO UPLOAD */}
                 <div className='flex justify-center mb-10'>
                   <div 
                     onClick={() => fileInputRef.current.click()}
                     className='relative h-32 w-32 rounded-[2rem] cursor-pointer group overflow-hidden'
                   >
-                    <img src={formData.profileImage || "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"} className='object-cover w-full h-full transition-transform group-hover:scale-110' />
+                    <img src={formData.profileImage || "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"} className='object-cover w-full h-full transition-transform group-hover:scale-110' alt="profile" />
                     <div className='absolute inset-0 flex items-center justify-center transition-opacity opacity-0 bg-black/40 group-hover:opacity-100'>
                       <FiCamera className='text-2xl text-white' />
                     </div>
@@ -166,7 +214,6 @@ const Profile = () => {
                       className='w-full px-6 py-4 font-medium transition-all border-none bg-slate-50 rounded-2xl focus:ring-2 focus:ring-indigo-500'
                     />
                   </div>
-
                   <div className='space-y-1'>
                     <label className='ml-2 text-xs font-bold uppercase text-slate-400'>Bio</label>
                     <textarea 
@@ -197,4 +244,3 @@ const Profile = () => {
 };
 
 export default Profile;
-
